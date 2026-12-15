@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학교에서 살아남기 - 로그인</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="page">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-wrap">
+    <nav class="top-links">
+      <a class="btn" href="index.html">← 메인으로</a>
+      <a class="btn" href="ranking.html">🏆 랭킹</a>
+    </nav>
+
+    <section class="id-card" aria-labelledby="card-title">
+      <header class="id-card-head">
+        <span class="emblem" aria-hidden="true">살</span>
+        <div>
+          <h1 id="card-title">살아남기대학교 학생증</h1>
+          <small>로그인하면 기록이 랭킹에 올라가요</small>
+        </div>
+      </header>
+
+      <!-- 로그인한 상태 -->
+      <div class="logged-box" id="logged-box" hidden>
+        <h2><span id="logged-name"></span> 님, 등교 완료!</h2>
+        <p>이제 버틴 시간이 랭킹에 기록돼요.</p>
+        <a class="btn btn-primary" href="game.html">▶ 바로 도망치기</a>
+        <a class="btn" href="ranking.html">🏆 랭킹 보기</a>
+        <button class="btn" id="btn-logout" type="button">로그아웃</button>
+      </div>
+
+      <!-- 로그인 / 회원가입 -->
+      <div id="auth-box">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-login" aria-selected="true" type="button">등교하기 (로그인)</button>
+          <button class="tab" role="tab" id="tab-signup" aria-selected="false" type="button">학생증 발급 (회원가입)</button>
+        </div>
+
+        <form class="id-card-body" id="auth-form" novalidate>
+          <div class="photo">
+            <canvas id="photo" width="224" height="272" aria-label="캐릭터 사진"></canvas>
+            <span class="photo-label" id="photo-label">증명사진</span>
+          </div>
+          <div>
+            <label class="field">
+              <span>아이디 (랭킹에 표시돼요)</span>
+              <input id="in-id" name="id" autocomplete="username" maxlength="10" placeholder="2~10자" required />
+            </label>
+            <label class="field">
+              <span>비밀번호</span>
+              <input id="in-pw" name="pw" type="password" autocomplete="current-password" placeholder="4자 이상" required />
+            </label>
+            <div class="signup-only" hidden>
+              <label class="field">
+                <span>비밀번호 확인</span>
+                <input id="in-pw2" type="password" autocomplete="new-password" />
+              </label>
+              <span class="field"><span>캐릭터</span></span>
+              <div class="gender-pick">
+                <button type="button" data-gender="male" aria-pressed="true">남학생</button>
+                <button type="button" data-gender="female" aria-pressed="false">여학생</button>
+              </div>
+            </div>
+            <button class="btn btn-primary submit" id="btn-submit" type="submit">등교하기</button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </div>
+        </form>
+
+        <p class="card-foot">
+          연습용 로그인이라 이 브라우저에만 저장돼요. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.<br />
+          <a href="game.html">로그인 없이 게스트로 플레이</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/characters.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
