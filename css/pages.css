@@ -1,0 +1,284 @@
+/* 로그인 / 랭킹 페이지 공용 스타일 */
+body.page { overflow-x: hidden; overflow-y: auto; }
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  padding: 24px 16px 48px;
+}
+
+.top-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1080px;
+  margin: 0 auto 18px;
+}
+.top-links .btn { text-decoration: none; font-size: 1rem; padding: 9px 16px; }
+
+.form-error {
+  min-height: 1.4em;
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #d32f2f;
+}
+
+/* ---------- 로그인: 학생증 카드 ---------- */
+.id-card {
+  width: min(460px, 100%);
+  margin: 4vh auto 0;
+  overflow: hidden;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 12px 0 var(--ink);
+  animation: card-in 0.5s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes card-in { from { transform: translateY(-30px) rotate(-3deg); opacity: 0; } }
+
+.id-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  color: #fff;
+  background: var(--chalk);
+  border-bottom: 4px solid var(--ink);
+}
+.id-card-head .emblem {
+  width: 38px; height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: var(--chalk);
+  background: #ffeb3b;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+.id-card-head h1 { font-size: 1.35rem; font-weight: normal; line-height: 1.1; }
+.id-card-head small { display: block; font-size: 0.85rem; color: #c5e1a5; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 3px solid #e2d6c0;
+}
+.tab {
+  padding: 13px 8px;
+  font-size: 1.1rem;
+  color: #8a7a66;
+  background: #f3ead8;
+  border: 0;
+  border-bottom: 4px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); background: var(--paper); border-bottom-color: var(--primary); }
+.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.id-card-body {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+}
+.photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.photo canvas {
+  width: 112px; height: 136px;
+  background: linear-gradient(#d6efff, #eef8ff);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.photo-label { font-size: 0.85rem; color: #8a7a66; }
+
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field span { font-size: 0.95rem; color: #6d5d4b; }
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.field input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+.gender-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.gender-pick button {
+  padding: 9px 6px;
+  font-size: 1rem;
+  background: #fff;
+  border: 3px solid #cfc4b0;
+  border-radius: 10px;
+}
+.gender-pick button[aria-pressed="true"] { border-color: var(--primary); background: #fff1ea; }
+
+.submit { width: 100%; margin-top: 4px; }
+.card-foot {
+  padding: 12px 20px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #8a7a66;
+  border-top: 2px dashed #e2d6c0;
+}
+.card-foot a { color: var(--accent); }
+
+.logged-box { padding: 26px 22px; text-align: center; }
+.logged-box h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.logged-box p { color: #6d5d4b; }
+.logged-box .btn { width: 100%; margin-top: 10px; text-decoration: none; }
+
+/* ---------- 랭킹 ---------- */
+body.ranking-page {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,0.05) 2px, transparent 3px) 0 0 / 22px 22px,
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.08) 2px, transparent 3px) 0 0 / 30px 30px,
+    #c8935a;
+}
+
+.board-title {
+  max-width: 1080px;
+  margin: 0 auto 22px;
+  padding: 18px 20px 20px;
+  text-align: center;
+  color: #fff;
+  background: var(--chalk);
+  border: 10px solid #8d6e63;
+  border-radius: 16px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.25);
+}
+.board-title h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: normal; color: #ffeb3b; line-height: 1.05; }
+.board-title p { margin-top: 6px; color: #dcedc8; }
+
+.rank-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.paper {
+  position: relative;
+  padding: 22px 20px 20px;
+  background: #fffdf5;
+  border-radius: 6px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2), 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 20px; height: 20px;
+  margin-left: -10px;
+  background: radial-gradient(circle at 35% 35%, #ff8a80, #d32f2f);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.rank-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.rank-tabs button {
+  flex: 1;
+  padding: 10px;
+  font-size: 1.05rem;
+  background: #f3ead8;
+  border: 3px solid #cfc4b0;
+  border-radius: 12px;
+}
+.rank-tabs button[aria-selected="true"] { color: #fff; background: var(--primary); border-color: var(--ink); }
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.podium-spot { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.podium-spot canvas { width: 92px; height: 104px; }
+.podium-name { font-size: 1.1rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-value { font-size: 1.15rem; color: #e65100; font-variant-numeric: tabular-nums; }
+.podium-block {
+  width: 100%;
+  margin-top: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 10px 10px 4px 4px;
+}
+.podium-spot.p1 .podium-block { height: 96px; background: #fbc02d; }
+.podium-spot.p2 .podium-block { height: 70px; background: #b0bec5; }
+.podium-spot.p3 .podium-block { height: 52px; background: #d7915a; }
+.podium-spot.empty { opacity: 0.45; }
+
+.rank-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rank-row {
+  display: grid;
+  grid-template-columns: 44px 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 2px solid #eee3cc;
+  border-radius: 12px;
+}
+.rank-row.me { background: #fff1ea; border-color: var(--primary); }
+.rank-no { font-size: 1.3rem; text-align: center; color: #8a7a66; font-variant-numeric: tabular-nums; }
+.rank-row canvas { width: 40px; height: 44px; }
+.rank-who { min-width: 0; }
+.rank-who strong { display: block; font-size: 1.1rem; font-weight: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-who small { color: #8a7a66; font-size: 0.85rem; }
+.rank-value { text-align: right; }
+.rank-value strong { display: block; font-size: 1.25rem; font-weight: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rank-value small { color: #8a7a66; font-size: 0.85rem; }
+.tag-me { padding: 1px 7px; margin-left: 4px; font-size: 0.75rem; color: #fff; background: var(--primary); border-radius: 999px; vertical-align: 2px; }
+
+.empty-state { padding: 26px 10px; text-align: center; color: #6d5d4b; font-size: 1.05rem; }
+.empty-state .btn { margin-top: 12px; text-decoration: none; }
+
+.side { display: flex; flex-direction: column; gap: 22px; }
+.me-card h2 { font-size: 1.4rem; margin-bottom: 10px; }
+.me-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.me-head canvas { width: 64px; height: 74px; background: #eef8ff; border: 3px solid var(--ink); border-radius: 10px; }
+.me-head strong { display: block; font-size: 1.3rem; font-weight: normal; }
+.me-head span { color: #e65100; }
+.me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.me-stats div { padding: 8px; background: #f7f1e3; border-radius: 10px; }
+.me-stats span { display: block; font-size: 0.8rem; color: #8a7a66; }
+.me-stats strong { font-size: 1.15rem; font-weight: normal; font-variant-numeric: tabular-nums; }
+.recent { margin-top: 14px; }
+.recent h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.recent ol { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.recent li { display: flex; justify-content: space-between; gap: 8px; font-size: 0.92rem; padding: 5px 8px; border-bottom: 1px dashed #e2d6c0; }
+.recent li time { color: #8a7a66; }
+.me-card .btn { width: 100%; margin-top: 12px; text-decoration: none; }
+.note { font-size: 0.85rem; color: #8a7a66; line-height: 1.45; }
+
+@media (max-width: 820px) {
+  .rank-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .id-card-body { grid-template-columns: minmax(0, 1fr); }
+  .photo { flex-direction: row; justify-content: center; }
+  .photo canvas { width: 84px; height: 102px; }
+  .podium-spot canvas { width: 70px; height: 80px; }
+  .podium-name { font-size: 0.95rem; }
+  .rank-row { grid-template-columns: 34px 32px minmax(0, 1fr) auto; gap: 6px; padding: 7px 8px; }
+  .rank-row canvas { width: 32px; height: 36px; }
+}
