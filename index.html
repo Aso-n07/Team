@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학교에서 살아남기</title>
+  <meta name="claude:search" content="수업을 째고 도망치는 학생이 되어 쫓아오는 교수님을 피해 오래 버티는 학교 러너 게임의 메인 화면. 칠판 모양 타이틀 카드에서 게임 시작, 남학생/여학생 캐릭터와 닉네임 설정, 게임 방법을 볼 수 있다. 배경에서는 복도를 달리는 학생들을 교수님이 쫓아온다. 엔드리스 러너, 횡스크롤 도망 게임." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- 배경: 복도에서 교수님이 학생들을 쫓아오는 장면 -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- 로그인 상태 -->
+  <div class="auth-bar" id="auth-bar">
+    <a class="btn btn-small" id="btn-login" href="login.html">🔑 로그인</a>
+    <div class="auth-user" id="auth-user" hidden>
+      <span>👤 <strong id="auth-name"></strong> 님</span>
+      <button class="btn btn-small" id="btn-logout" type="button">로그아웃</button>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <section class="title-card">
+      <p class="title-badge">🚨 수업 째기 대작전</p>
+      <h1 class="game-title">
+        <span class="line1">학교에서</span>
+        <span class="line2">살아남기</span>
+      </h1>
+      <p class="subtitle">친구랑 수업을 째다 걸렸다! 출석부를 든 교수님에게서 최대한 오래 도망쳐라!</p>
+
+      <div class="player-info">
+        <canvas id="player-preview" width="90" height="110" aria-label="선택한 캐릭터"></canvas>
+        <div>
+          <p class="player-label">현재 캐릭터</p>
+          <p class="player-name" id="player-name">-</p>
+          <p class="best-time">🏆 최고 기록 <strong id="best-time">00:00.0</strong></p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="btn btn-primary" id="btn-start">▶ 게임 시작</button>
+        <button class="btn" id="btn-character">🎒 캐릭터 설정</button>
+        <a class="btn" id="btn-ranking" href="ranking.html">🏆 랭킹</a>
+        <button class="btn" id="btn-howto">📖 게임 방법</button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- 캐릭터 설정 모달 -->
+  <div class="modal" id="modal-character" hidden>
+    <div class="modal-box">
+      <h2>캐릭터 설정</h2>
+      <div class="char-list" id="char-list">
+        <!-- main.js에서 남학생 / 여학생 카드 생성 -->
+      </div>
+      <label class="name-field">
+        <span>닉네임</span>
+        <input type="text" id="input-name" maxlength="10" placeholder="이름을 입력하세요 (최대 10자)" />
+        <small class="name-hint" id="name-hint" hidden>로그인 중에는 아이디가 닉네임으로 쓰여요.</small>
+      </label>
+      <div class="modal-actions">
+        <button class="btn" data-close>취소</button>
+        <button class="btn btn-primary" id="btn-save-character">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 방법 모달 -->
+  <div class="modal" id="modal-howto" hidden>
+    <div class="modal-box">
+      <h2>게임 방법</h2>
+      <ul class="howto-list">
+        <li><kbd>←</kbd> <kbd>→</kbd> 레인 이동 · <kbd>↑</kbd> 점프 · <kbd>↓</kbd> 슬라이드 (모바일은 스와이프)</li>
+        <li><b>책 더미 · 왕연필 · 의자</b>는 점프, <b>출석 체크 현수막</b>은 슬라이드로 피하세요.</li>
+        <li><b>컴퓨터 책상</b>과 <b>돌진하는 급식 카트</b>(⚠ 표시)는 옆 레인으로만 피할 수 있어요.</li>
+        <li><b>A+</b>를 모으고, <b>에너지 드링크</b>(5초 무적 질주)와 <b>공결서</b>(1회 방어)를 챙기세요.</li>
+        <li>교실 문 앞에 <b>!</b>가 뜨면 조심! <b>옆 반 교수님</b>이 문을 박차고 튀어나와요.</li>
+        <li><b>갈림길</b>이 나오면 3레인이 2레인으로 줄어요. <b>왼쪽</b>이나 <b>오른쪽</b>을 고르세요. 가운데로 가면 벽에 부딪혀 잡혀요!</li>
+        <li>한 번 넘어지면 교수님이 바짝 붙어요. 그때 또 넘어지면 잡혀요!</li>
+        <li>잡혀도 <b>A+ 100개</b>가 있으면 내고 <b>이어하기</b>할 수 있어요.</li>
+        <li>25초마다 교시가 바뀌며 빨라지고, 아침 → 노을 → 밤으로 시간이 흘러요.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close>알겠어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/characters.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
