@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학교에서 살아남기 - 랭킹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="page ranking-page">
+  <main class="page-wrap">
+    <nav class="top-links">
+      <a class="btn" href="index.html">← 메인으로</a>
+      <a class="btn btn-primary" href="game.html">▶ 게임 시작</a>
+    </nav>
+
+    <header class="board-title">
+      <h1>명예의 전당</h1>
+      <p>교수님에게서 가장 오래 살아남은 학생들</p>
+    </header>
+
+    <div class="rank-layout">
+      <section class="paper" aria-labelledby="list-title">
+        <h2 id="list-title" class="sr-only">전체 순위</h2>
+        <div class="rank-tabs" role="tablist">
+          <button role="tab" id="tab-time" aria-selected="true" type="button">⏱ 버틴 시간</button>
+          <button role="tab" id="tab-coins" aria-selected="false" type="button">A+ 모은 개수</button>
+        </div>
+        <div class="podium" id="podium"></div>
+        <ol class="rank-list" id="rank-list"></ol>
+        <div class="empty-state" id="empty" hidden>
+          아직 기록이 없어요. 첫 번째 1등이 되어 보세요!<br />
+          <a class="btn btn-primary" href="game.html">▶ 도망치러 가기</a>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="paper me-card" id="me-card" aria-labelledby="me-title">
+          <h2 id="me-title">내 기록</h2>
+          <div id="me-body"></div>
+        </section>
+        <section class="paper">
+          <p class="note">순위는 유저마다 가장 오래 버틴 한 판을 기준으로 매겨요. 시간이 같으면 A+를 더 많이 모은 사람이 앞서요.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/characters.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ranking.js"></script>
+</body>
+</html>
